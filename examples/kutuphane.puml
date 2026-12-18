@@ -1,0 +1,15 @@
+@startuml
+left to right direction
+actor "ACT-01: Öğrenci" as Student
+actor "ACT-02: Kütüphane Görevlisi" as Librarian
+
+rectangle "Kütüphane Sistemi" {
+  usecase "Kitap Ara ve Ödünç Al" as UC1
+  usecase "Yeni Kitap Kaydı Yap" as UC2
+  usecase "İade İşlemini Onayla" as UC3
+}
+
+Student --> UC1
+Librarian --> UC2
+Librarian --> UC3
+@enduml

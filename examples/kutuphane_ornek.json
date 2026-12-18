@@ -1,0 +1,55 @@
+{
+  "proje_adi": "Üniversite Kütüphane Otomasyonu",
+  "girdi_metni": "Üniversite kütüphane sisteminde öğrenciler kitap arayabilir ve ödünç alabilir. Kütüphane görevlisi sisteme yeni kitap kaydı yapar ve iade işlemlerini onaylar.",
+  "eksik_bilgi_sorulari": [
+    {
+      "soru": "Öğrencilerin aynı anda ödünç alabileceği maksimum kitap sayısı ve iade süresi kaç gündür?",
+      "neden": "Ödünç alma limiti ve gecikme kuralı metinde belirtilmemiş."
+    }
+  ],
+  "aktorler": [
+    {
+      "id": "ACT-01",
+      "ad": "Öğrenci",
+      "kaynak_cumle": "Üniversite kütüphane sisteminde öğrenciler kitap arayabilir ve ödünç alabilir.",
+      "dayanaksiz_mi": false
+    },
+    {
+      "id": "ACT-02",
+      "ad": "Kütüphane Görevlisi",
+      "kaynak_cumle": "Kütüphane görevlisi sisteme yeni kitap kaydı yapar ve iade işlemlerini onaylar.",
+      "dayanaksiz_mi": false
+    }
+  ],
+  "gereksinimler": [
+    {
+      "id": "REQ-01",
+      "tur": "fonksiyonel",
+      "tanim": "Öğrenci, sistem üzerinden mevcut kitapları arayabilmeli ve uygun kitaplar için ödünç alma işlemi başlatabilmelidir.",
+      "ilgili_aktor_id": "ACT-01",
+      "kaynak_cumle": "Üniversite kütüphane sisteminde öğrenciler kitap arayabilir ve ödünç alabilir.",
+      "dayanaksiz_mi": false
+    },
+    {
+      "id": "REQ-02",
+      "tur": "fonksiyonel",
+      "tanim": "Kütüphane görevlisi sisteme yeni kitap kaydı yapabilmeli ve iade işlemlerini onaylayabilmelidir.",
+      "ilgili_aktor_id": "ACT-02",
+      "kaynak_cumle": "Kütüphane görevlisi sisteme yeni kitap kaydı yapar ve iade işlemlerini onaylar.",
+      "dayanaksiz_mi": false
+    }
+  ],
+  "kullanim_senaryolari": [
+    {
+      "id": "UC-01",
+      "baslik": "Kitap Arama ve Ödünç Alma",
+      "aktor_idler": ["ACT-01"],
+      "bagli_gereksinim_idler": ["REQ-01"],
+      "adimlar": [
+        "Öğrenci arama kriterlerini girer.",
+        "Sistem eşleşen kitapları listeler.",
+        "Öğrenci ödünç alma talebi oluşturur."
+      ]
+    }
+  ]
+}
