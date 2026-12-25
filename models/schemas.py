@@ -31,6 +31,17 @@ class KullanimSenaryosu(BaseModel):
     adimlar: list[str]
 
 
+class Asama1Ciktisi(BaseModel):
+    aktorler: list[Aktor]
+    eksik_bilgi_sorulari: list[EksikBilgiSorusu]
+
+
+class Asama2Ciktisi(BaseModel):
+    gereksinimler: list[Gereksinim]
+    kullanim_senaryolari: list[KullanimSenaryosu]
+    plantuml_kodu: str
+
+
 class AnalizCiktisi(BaseModel):
     eksik_bilgi_sorulari: list[EksikBilgiSorusu] = Field(default_factory=list)
     aktorler: list[Aktor] = Field(default_factory=list)

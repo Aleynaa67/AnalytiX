@@ -1,44 +1,191 @@
-from dataclasses import asdict, dataclass
+﻿from __future__ import annotations
+
+import json
+import os
+from typing import Any, Callable
+
 import ollama
-from models.schemas import AnalizCiktisi
+
+from models.schemas import AnalizCiktisi, Asama1Ciktisi, Asama2Ciktisi
+from validator.checker import tutarlilik_kontrolu
+
+DEFAULT_MODEL = os.getenv("ANALYTIX_MODEL", "qwen2.5:7b")
+ZAMAN_ASIMI_SN = float(os.getenv("ANALYTIX_TIMEOUT", "600"))
+OPTIONS = {
+    "temperature": 0.1,
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 4096,
+}
+
+_client = ollama.Client(timeout=ZAMAN_ASIMI_SN)
 
 
-@dataclass
-class CalismaAyarlari:
-    model: str = "qwen2.5:7b-instruct-q4_K_M"
-    temperature: float = 0.2
-    seed: int = 42
-    num_ctx: int = 4096
+def _ollama_json(
+    prompt: str,
+    model: str = DEFAULT_MODEL,
+    sema: dict[str, Any] | str = "json",
+) -> dict[str, Any]:
+    resp = _client.generate(
+        model=model,
+        prompt=prompt,
+        format=sema,
+        stream=False,
+        options=OPTIONS,
+    )
+    if resp.get("done_reason") == "length":
+        raise ValueError("Yanıt num_predict/num_ctx sınırında kesildi")
+    return json.loads((resp.get("response") or "").strip())
 
 
-def analiz_uret(
+def _asama1_aktor_ve_eksik(metin: str, model: str) -> dict[str, Any]:
+    prompt = f"""
+Sadece verilen Türkçe metne dayanarak aktörleri ve eksik bilgi sorularını JSON döndür.
+Uydurma bilgi ekleme.
+
+Şema:
+{{
+  "aktorler": [
+    {{"id": "ACT-01", "ad": "...", "kaynak_cumle": "...", "dayanaksiz_mi": false}}
+  ],
+  "eksik_bilgi_sorulari": [
+    {{"soru": "...", "neden": "..."}}
+  ]
+}}
+
+Metin:
+{metin}
+"""
+    return _ollama_json(prompt, model=model, sema=Asama1Ciktisi.model_json_schema())
+
+
+def _asama2_gereksinim_ve_senaryo(
+    proje_adi: str,
     metin: str,
-    ayarlar: CalismaAyarlari,
-    baglam_notlari: list[str] | None = None,
-) -> dict:
-    baglam_blogu = "\n".join(f"- {not_metni}" for not_metni in (baglam_notlari or []))
-    prompt = (
-        "Aşağıdaki Türkçe proje metninden aktörleri, gereksinimleri, kullanım senaryolarını ve "
-        "PlantUML use-case diyagram kodunu çıkar. Metinde açıkça yer almayan çıkarımlarda "
-        "'dayanaksiz_mi: true' olarak işaretle.\n\n"
-        f"Tasarım İlkeleri:\n{baglam_blogu}\n\n"
-        f"Proje Metni:\n{metin}"
-    )
+    aktorler: list[dict[str, Any]],
+    model: str,
+) -> dict[str, Any]:
+    prompt = f"""
+Proje: {proje_adi}
+Aktörler: {json.dumps(aktorler, ensure_ascii=False)}
 
-    yanit = ollama.chat(
-        model=ayarlar.model,
-        messages=[{"role": "user", "content": prompt}],
-        format=AnalizCiktisi.model_json_schema(),
-        options={
-            "temperature": ayarlar.temperature,
-            "seed": ayarlar.seed,
-            "num_ctx": ayarlar.num_ctx,
-        },
-    )
+Sadece verilen metne dayanarak gereksinimleri, kullanım senaryolarını ve PlantUML use-case diyagramını JSON döndür.
+Her gereksinim için "ilgili_aktor_id" değeri yukarıdaki aktör ID'lerinden biri olmalı.
+"tur" değeri "fonksiyonel" veya "fonksiyonel_olmayan" olmalı.
+PlantUML takma adları ID'lerden tire atılarak yazılmalı (ACT-01 -> ACT01, UC-01 -> UC01).
+Metinde açıkça geçmeyen varsayımlarda "dayanaksiz_mi": true yap.
 
-    ham_icerik = yanit["message"]["content"]
-    dogrulanmis = AnalizCiktisi.model_validate_json(ham_icerik)
-    return {
-        "ayarlar": asdict(ayarlar),
-        "cikti": dogrulanmis.model_dump(),
+Şema:
+{{
+  "gereksinimler": [
+    {{
+      "id": "REQ-01",
+      "tur": "fonksiyonel",
+      "tanim": "...",
+      "ilgili_aktor_id": "ACT-01",
+      "kaynak_cumle": "...",
+      "dayanaksiz_mi": false
+    }}
+  ],
+  "kullanim_senaryolari": [
+    {{
+      "id": "UC-01",
+      "baslik": "...",
+      "aktor_idler": ["ACT-01"],
+      "bagli_gereksinim_idler": ["REQ-01"],
+      "adimlar": ["..."]
+    }}
+  ],
+  "plantuml_kodu": "@startuml\\n...\\n@enduml"
+}}
+
+Metin:
+{metin}
+"""
+    return _ollama_json(prompt, model=model, sema=Asama2Ciktisi.model_json_schema())
+
+
+def _self_refine(
+    taslak: dict[str, Any],
+    hatalar: list[str],
+    metin: str,
+    model: str,
+) -> dict[str, Any]:
+    prompt = f"""
+Aşağıdaki analiz JSON'unda doğrulama hataları bulundu.
+Şemayı ve ID referanslarını (ACT-xx, REQ-xx, UC-xx) bozmadan yalnızca hataları düzeltip güncel JSON döndür.
+Aşağıdaki girdi metninde olmayan bilgi ekleme.
+PlantUML takma adları ID'lerin tiresiz hali olmalı (ACT01, UC01).
+
+Girdi metni:
+{metin}
+
+Hatalar:
+{json.dumps(hatalar, ensure_ascii=False, indent=2)}
+
+Mevcut JSON:
+{json.dumps(taslak, ensure_ascii=False, indent=2)}
+"""
+    return _ollama_json(prompt, model=model, sema=AnalizCiktisi.model_json_schema())
+
+
+def _dayanak_isaretle(analiz: AnalizCiktisi, metin: str) -> AnalizCiktisi:
+    """Kaynak cümlesi metinde birebir geçmeyen öğeleri dayanaksız işaretler."""
+    duz = " ".join(metin.split())
+    for oge in [*analiz.aktorler, *analiz.gereksinimler]:
+        kaynak = " ".join(oge.kaynak_cumle.split())
+        if not kaynak or kaynak not in duz:
+            oge.dayanaksiz_mi = True
+    return analiz
+
+
+def analiz_uret_cok_adimli(
+    proje_adi: str,
+    metin: str,
+    model: str = DEFAULT_MODEL,
+    max_refine: int = 2,
+    checker_fn: Callable[[AnalizCiktisi], list[str]] | None = None,
+    iz: dict[str, Any] | None = None,
+) -> tuple[AnalizCiktisi, list[str]]:
+    """Çok adımlı üretim + self-refine. (çıktı, kalan_hatalar) döndürür.
+
+    iz verilirse refine öncesi çıktı ve hatalar da içine yazılır.
+    """
+    asama1 = _asama1_aktor_ve_eksik(metin, model=model)
+    aktorler = asama1.get("aktorler", [])
+    asama2 = _asama2_gereksinim_ve_senaryo(proje_adi, metin, aktorler, model=model)
+
+    taslak: dict[str, Any] = {
+        "eksik_bilgi_sorulari": asama1.get("eksik_bilgi_sorulari", []),
+        "aktorler": aktorler,
+        "gereksinimler": asama2.get("gereksinimler", []),
+        "kullanim_senaryolari": asama2.get("kullanim_senaryolari", []),
+        "plantuml_kodu": asama2.get("plantuml_kodu", ""),
     }
+
+    kontrol = checker_fn or tutarlilik_kontrolu
+    validated = _dayanak_isaretle(AnalizCiktisi.model_validate(taslak), metin)
+    hatalar = kontrol(validated)
+
+    if iz is not None:
+        iz["ilk_cikti"] = validated.model_dump(mode="json")
+        iz["ilk_hatalar"] = list(hatalar)
+        iz["refine_turu"] = 0
+
+    for tur in range(1, max_refine + 1):
+        if not hatalar:
+            break
+        try:
+            yeni = _self_refine(validated.model_dump(mode="json"), hatalar, metin, model=model)
+            aday = AnalizCiktisi.model_validate(yeni)
+        except Exception as exc:
+            # Refine başarısızsa eldeki geçerli çıktıyı koru
+            if iz is not None:
+                iz["refine_hatasi"] = str(exc)
+            break
+        validated = _dayanak_isaretle(aday, metin)
+        hatalar = kontrol(validated)
+        if iz is not None:
+            iz["refine_turu"] = tur
+
+    return validated, hatalar
