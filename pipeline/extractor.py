@@ -1,7 +1,8 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import json
 import os
+import re
 from typing import Any, Callable
 
 import ollama
@@ -73,7 +74,18 @@ Aktörler: {json.dumps(aktorler, ensure_ascii=False)}
 Sadece verilen metne dayanarak gereksinimleri, kullanım senaryolarını ve PlantUML use-case diyagramını JSON döndür.
 Her gereksinim için "ilgili_aktor_id" değeri yukarıdaki aktör ID'lerinden biri olmalı.
 "tur" değeri "fonksiyonel" veya "fonksiyonel_olmayan" olmalı.
-PlantUML takma adları ID'lerden tire atılarak yazılmalı (ACT-01 -> ACT01, UC-01 -> UC01).
+Metindeki her ayrı davranış için ayrı bir gereksinim yaz; "ve/veya" ile birleşen eylemleri böl.
+Her kullanım senaryosu en az bir gereksinime bağlı olmalı.
+JSON alanlarında ID'ler tireli yazılır (ACT-01, UC-01). Tiresiz biçim yalnızca PlantUML takma adlarında kullanılır.
+PlantUML bir kullanım senaryosu diyagramı olmalı. Biçim örneği (adları kopyalama):
+@startuml
+left to right direction
+actor "Garson" as ACT01
+rectangle "Sipariş Sistemi" {{
+  usecase "Sipariş Gir" as UC01
+}}
+ACT01 --> UC01
+@enduml
 Metinde açıkça geçmeyen varsayımlarda "dayanaksiz_mi": true yap.
 
 Şema:
@@ -118,7 +130,8 @@ def _self_refine(
 Aşağıdaki analiz JSON'unda doğrulama hataları bulundu.
 Şemayı ve ID referanslarını (ACT-xx, REQ-xx, UC-xx) bozmadan yalnızca hataları düzeltip güncel JSON döndür.
 Aşağıdaki girdi metninde olmayan bilgi ekleme.
-PlantUML takma adları ID'lerin tiresiz hali olmalı (ACT01, UC01).
+JSON alanlarında ID'ler tireli olmalı (ACT-01, UC-01).
+PlantUML'de her aktör 'actor "Ad" as ACT01', her senaryo 'usecase "Ad" as UC01' satırıyla tanımlanmalı.
 
 Girdi metni:
 {metin}
@@ -130,6 +143,23 @@ Mevcut JSON:
 {json.dumps(taslak, ensure_ascii=False, indent=2)}
 """
     return _ollama_json(prompt, model=model, sema=AnalizCiktisi.model_json_schema())
+
+
+def _id_duzelt(deger: Any) -> Any:
+    """ACT01, act_1 gibi yazımları ACT-01 biçimine getirir."""
+    m = re.fullmatch(r"\s*(ACT|REQ|UC)[-_ ]?(\d+)\s*", str(deger), re.IGNORECASE)
+    return f"{m[1].upper()}-{int(m[2]):02d}" if m else deger
+
+
+def _idleri_duzelt(analiz: AnalizCiktisi) -> AnalizCiktisi:
+    for oge in [*analiz.aktorler, *analiz.gereksinimler, *analiz.kullanim_senaryolari]:
+        oge.id = _id_duzelt(oge.id)
+    for g in analiz.gereksinimler:
+        g.ilgili_aktor_id = _id_duzelt(g.ilgili_aktor_id)
+    for uc in analiz.kullanim_senaryolari:
+        uc.aktor_idler = [_id_duzelt(i) for i in uc.aktor_idler]
+        uc.bagli_gereksinim_idler = [_id_duzelt(i) for i in uc.bagli_gereksinim_idler]
+    return analiz
 
 
 def _dayanak_isaretle(analiz: AnalizCiktisi, metin: str) -> AnalizCiktisi:
@@ -168,7 +198,7 @@ def analiz_uret_cok_adimli(
     }
 
     kontrol = checker_fn or tutarlilik_kontrolu
-    validated = _dayanak_isaretle(AnalizCiktisi.model_validate(taslak), metin)
+    validated = _dayanak_isaretle(_idleri_duzelt(AnalizCiktisi.model_validate(taslak)), metin)
     hatalar = kontrol(validated)
 
     if iz is not None:
@@ -187,7 +217,7 @@ def analiz_uret_cok_adimli(
             if iz is not None:
                 iz["refine_hatasi"] = str(exc)
             break
-        validated = _dayanak_isaretle(aday, metin)
+        validated = _dayanak_isaretle(_idleri_duzelt(aday), metin)
         hatalar = kontrol(validated)
         if iz is not None:
             iz["refine_turu"] = tur

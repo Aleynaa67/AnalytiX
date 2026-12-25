@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import argparse
 import json
@@ -40,7 +40,7 @@ def main() -> None:
     # Model veya parametre değişirse eski kayıtlar kullanılmasın
     etiket = (
         f"{args.model}_ctx{OPTIONS['num_ctx']}_pred{OPTIONS['num_predict']}"
-        f"_seed{OPTIONS['seed']}_ref{args.max_refine}_v2"
+        f"_seed{OPTIONS['seed']}_ref{args.max_refine}_v3"
     ).replace(":", "-").replace("/", "-") + ("_rag" if args.rag else "")
     klasor = Path("outputs/checkpoints") / etiket
 
