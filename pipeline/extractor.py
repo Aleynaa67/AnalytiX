@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import json
 import os
@@ -64,6 +64,7 @@ def _asama2_gereksinim_ve_senaryo(
     metin: str,
     aktorler: list[dict[str, Any]],
     model: str,
+    baglam: str = "",
 ) -> dict[str, Any]:
     prompt = f"""
 Proje: {proje_adi}
@@ -102,6 +103,8 @@ Metinde açıkça geçmeyen varsayımlarda "dayanaksiz_mi": true yap.
 Metin:
 {metin}
 """
+    if baglam:
+        prompt = f"Yazım kuralları (proje metni değildir, buradan bilgi alma):\n{baglam}\n{prompt}"
     return _ollama_json(prompt, model=model, sema=Asama2Ciktisi.model_json_schema())
 
 
@@ -146,6 +149,7 @@ def analiz_uret_cok_adimli(
     max_refine: int = 2,
     checker_fn: Callable[[AnalizCiktisi], list[str]] | None = None,
     iz: dict[str, Any] | None = None,
+    baglam: str = "",
 ) -> tuple[AnalizCiktisi, list[str]]:
     """Çok adımlı üretim + self-refine. (çıktı, kalan_hatalar) döndürür.
 
@@ -153,7 +157,7 @@ def analiz_uret_cok_adimli(
     """
     asama1 = _asama1_aktor_ve_eksik(metin, model=model)
     aktorler = asama1.get("aktorler", [])
-    asama2 = _asama2_gereksinim_ve_senaryo(proje_adi, metin, aktorler, model=model)
+    asama2 = _asama2_gereksinim_ve_senaryo(proje_adi, metin, aktorler, model=model, baglam=baglam)
 
     taslak: dict[str, Any] = {
         "eksik_bilgi_sorulari": asama1.get("eksik_bilgi_sorulari", []),
