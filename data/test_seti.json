@@ -7,281 +7,892 @@
       "domain": "kutuphane",
       "input_text": "Üniversite kütüphane sisteminde öğrenciler kitap arayabilir ve ödünç alabilir. Kütüphane görevlisi sisteme yeni kitap kaydı yapar ve iade işlemlerini onaylar.",
       "reference": {
-        "aktorler": ["ACT-01: Öğrenci", "ACT-02: Kütüphane Görevlisi"],
-        "gereksinimler": [
-          {"id": "REQ-01", "tur": "fonksiyonel", "aktor": "ACT-01", "dayanaksiz_mi": false},
-          {"id": "REQ-02", "tur": "fonksiyonel", "aktor": "ACT-02", "dayanaksiz_mi": false}
+        "aktorler": [
+          "ACT-01: Öğrenci",
+          "ACT-02: Kütüphane Görevlisi"
         ],
-        "eksik_bilgi_konulari": ["odunc_limiti", "iade_suresi", "gecikme_cezasi"]
+        "gereksinimler": [
+          {
+            "id": "REQ-01",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-01",
+            "tanim": "Sistem, öğrencinin kitap aramasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-02",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, kütüphane görevlisinin yeni kitap kaydı yapmasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-03",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-01",
+            "tanim": "Sistem, öğrencinin kitap ödünç almasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-04",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, kütüphane görevlisinin iade işlemlerini onaylamasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          }
+        ],
+        "eksik_bilgi_konulari": [
+          "odunc_limiti",
+          "iade_suresi",
+          "gecikme_cezasi"
+        ]
       },
-      "reviewer_notes": ""
+      "reviewer_notes": "Gereksinim taslağı yapay zekâ (Claude) ile hazırlandı; proje sahibi gözden geçirecek."
     },
     {
       "id": "SCN-02",
       "domain": "hastane_randevu",
       "input_text": "Hastalar mobil uygulamadan poliklinik randevusu alabilir veya iptal edebilir. Doktorlar günlük muayene listesini görüntüler ve reçete yazar.",
       "reference": {
-        "aktorler": ["ACT-01: Hasta", "ACT-02: Doktor"],
-        "gereksinimler": [
-          {"id": "REQ-01", "tur": "fonksiyonel", "aktor": "ACT-01", "dayanaksiz_mi": false},
-          {"id": "REQ-02", "tur": "fonksiyonel", "aktor": "ACT-02", "dayanaksiz_mi": false}
+        "aktorler": [
+          "ACT-01: Hasta",
+          "ACT-02: Doktor"
         ],
-        "eksik_bilgi_konulari": ["iptal_suresi", "kimlik_dogrulama", "bildirim_kanali"]
+        "gereksinimler": [
+          {
+            "id": "REQ-01",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-01",
+            "tanim": "Sistem, hastanın mobil uygulamadan poliklinik randevusu almasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-02",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, doktorun günlük muayene listesini görüntülemesini sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-03",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-01",
+            "tanim": "Sistem, hastanın mobil uygulamadan poliklinik randevusunu iptal etmesini sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-04",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, doktorun reçete yazmasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          }
+        ],
+        "eksik_bilgi_konulari": [
+          "iptal_suresi",
+          "kimlik_dogrulama",
+          "bildirim_kanali"
+        ]
       },
-      "reviewer_notes": ""
+      "reviewer_notes": "Gereksinim taslağı yapay zekâ (Claude) ile hazırlandı; proje sahibi gözden geçirecek."
     },
     {
       "id": "SCN-03",
       "domain": "e_ticaret_iade",
       "input_text": "Müşteriler teslim edilen siparişler için iade talebi açar. Depo personeli ürünü kontrol eder, onaylarsa muhasebe iade ödemesini başlatır.",
       "reference": {
-        "aktorler": ["ACT-01: Müşteri", "ACT-02: Depo Personeli", "ACT-03: Muhasebe"],
-        "gereksinimler": [
-          {"id": "REQ-01", "tur": "fonksiyonel", "aktor": "ACT-01", "dayanaksiz_mi": false},
-          {"id": "REQ-02", "tur": "fonksiyonel", "aktor": "ACT-02", "dayanaksiz_mi": false},
-          {"id": "REQ-03", "tur": "fonksiyonel", "aktor": "ACT-03", "dayanaksiz_mi": false}
+        "aktorler": [
+          "ACT-01: Müşteri",
+          "ACT-02: Depo Personeli",
+          "ACT-03: Muhasebe"
         ],
-        "eksik_bilgi_konulari": ["iade_penceresi_gun", "kargo_ucreti", "kusurlu_urun_kurali"]
+        "gereksinimler": [
+          {
+            "id": "REQ-01",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-01",
+            "tanim": "Sistem, müşterinin teslim edilen sipariş için iade talebi açmasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-02",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, depo personelinin iade edilen ürünü kontrol etmesini sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-03",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-03",
+            "tanim": "Sistem, muhasebenin onaylanan iadenin ödemesini başlatmasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-04",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, depo personelinin iadeyi onaylamasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          }
+        ],
+        "eksik_bilgi_konulari": [
+          "iade_penceresi_gun",
+          "kargo_ucreti",
+          "kusurlu_urun_kurali"
+        ]
       },
-      "reviewer_notes": ""
+      "reviewer_notes": "Gereksinim taslağı yapay zekâ (Claude) ile hazırlandı; proje sahibi gözden geçirecek."
     },
     {
       "id": "SCN-04",
       "domain": "kampus_yemekhane",
       "input_text": "Öğrenciler kart bakiyelerini online yükleyebilir ve turnikeden geçiş yapabilir. Sistem günlük menüyü yayınlar ve bakiye yetersizse geçişi engeller.",
       "reference": {
-        "aktorler": ["ACT-01: Öğrenci", "ACT-02: Sistem"],
-        "gereksinimler": [
-          {"id": "REQ-01", "tur": "fonksiyonel", "aktor": "ACT-01", "dayanaksiz_mi": false},
-          {"id": "REQ-02", "tur": "fonksiyonel", "aktor": "ACT-02", "dayanaksiz_mi": false}
+        "aktorler": [
+          "ACT-01: Öğrenci",
+          "ACT-02: Sistem"
         ],
-        "eksik_bilgi_konulari": ["minimum_yukleme", "cevre_disi_kart_kurali", "offline_turnike"]
+        "gereksinimler": [
+          {
+            "id": "REQ-01",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-01",
+            "tanim": "Sistem, öğrencinin kart bakiyesini çevrim içi yüklemesini sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-02",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, günlük menüyü yayınlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-03",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-01",
+            "tanim": "Sistem, öğrencinin kartıyla turnikeden geçiş yapmasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-04",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, bakiye yetersizse turnikeden geçişi engellemelidir.",
+            "dayanaksiz_mi": false
+          }
+        ],
+        "eksik_bilgi_konulari": [
+          "minimum_yukleme",
+          "cevre_disi_kart_kurali",
+          "offline_turnike"
+        ]
       },
-      "reviewer_notes": ""
+      "reviewer_notes": "Gereksinim taslağı yapay zekâ (Claude) ile hazırlandı; proje sahibi gözden geçirecek."
     },
     {
       "id": "SCN-05",
       "domain": "staj_takip",
       "input_text": "Öğrenciler staj başvuru formunu yükler. Koordinatör belgeleri inceler ve onaylarsa firma değerlendirme formu aktif olur.",
       "reference": {
-        "aktorler": ["ACT-01: Öğrenci", "ACT-02: Koordinatör", "ACT-03: Firma"],
-        "gereksinimler": [
-          {"id": "REQ-01", "tur": "fonksiyonel", "aktor": "ACT-01", "dayanaksiz_mi": false},
-          {"id": "REQ-02", "tur": "fonksiyonel", "aktor": "ACT-02", "dayanaksiz_mi": false}
+        "aktorler": [
+          "ACT-01: Öğrenci",
+          "ACT-02: Koordinatör",
+          "ACT-03: Firma"
         ],
-        "eksik_bilgi_konulari": ["dosya_format_limiti", "son_teslim_tarihi", "red_gerekcesi"]
+        "gereksinimler": [
+          {
+            "id": "REQ-01",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-01",
+            "tanim": "Sistem, öğrencinin staj başvuru formunu yüklemesini sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-02",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, koordinatörün başvuru belgelerini incelemesini sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-03",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, koordinatörün staj başvurusunu onaylamasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-04",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, başvuru onaylandığında firma değerlendirme formunu aktif etmelidir.",
+            "dayanaksiz_mi": false
+          }
+        ],
+        "eksik_bilgi_konulari": [
+          "dosya_format_limiti",
+          "son_teslim_tarihi",
+          "red_gerekcesi"
+        ]
       },
-      "reviewer_notes": ""
+      "reviewer_notes": "Gereksinim taslağı yapay zekâ (Claude) ile hazırlandı; proje sahibi gözden geçirecek."
     },
     {
       "id": "SCN-06",
       "domain": "ders_kayit",
       "input_text": "Öğrenciler danışman onayına tabi ders seçimi yapar. Kontenjan dolarsa sistem yedek listeye alır ve kontenjan açılınca bildirim gönderir.",
       "reference": {
-        "aktorler": ["ACT-01: Öğrenci", "ACT-02: Danışman", "ACT-03: Sistem"],
-        "gereksinimler": [
-          {"id": "REQ-01", "tur": "fonksiyonel", "aktor": "ACT-01", "dayanaksiz_mi": false},
-          {"id": "REQ-02", "tur": "fonksiyonel", "aktor": "ACT-03", "dayanaksiz_mi": false}
+        "aktorler": [
+          "ACT-01: Öğrenci",
+          "ACT-02: Danışman",
+          "ACT-03: Sistem"
         ],
-        "eksik_bilgi_konulari": ["onay_suresi", "on_kosul_kontrolu", "bildirim_kanali"]
+        "gereksinimler": [
+          {
+            "id": "REQ-01",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-01",
+            "tanim": "Sistem, öğrencinin danışman onayına tabi ders seçimi yapmasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-02",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-03",
+            "tanim": "Sistem, kontenjan dolduğunda öğrenciyi yedek listeye almalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-03",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, danışmanın öğrencinin ders seçimini onaylamasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-04",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-03",
+            "tanim": "Sistem, kontenjan açıldığında bildirim göndermelidir.",
+            "dayanaksiz_mi": false
+          }
+        ],
+        "eksik_bilgi_konulari": [
+          "onay_suresi",
+          "on_kosul_kontrolu",
+          "bildirim_kanali"
+        ]
       },
-      "reviewer_notes": ""
+      "reviewer_notes": "Gereksinim taslağı yapay zekâ (Claude) ile hazırlandı; proje sahibi gözden geçirecek."
     },
     {
       "id": "SCN-07",
       "domain": "kargo_takip",
       "input_text": "Göndericiler kargo etiketi oluşturur ve kurye çağırır. Alıcılar teslimat kodunu girerek paketi teslim alır; sistem durumu günceller.",
       "reference": {
-        "aktorler": ["ACT-01: Gönderici", "ACT-02: Kurye", "ACT-03: Alıcı", "ACT-04: Sistem"],
-        "gereksinimler": [
-          {"id": "REQ-01", "tur": "fonksiyonel", "aktor": "ACT-01", "dayanaksiz_mi": false},
-          {"id": "REQ-02", "tur": "fonksiyonel", "aktor": "ACT-03", "dayanaksiz_mi": false}
+        "aktorler": [
+          "ACT-01: Gönderici",
+          "ACT-02: Kurye",
+          "ACT-03: Alıcı",
+          "ACT-04: Sistem"
         ],
-        "eksik_bilgi_konulari": ["agirlik_siniri", "teslim_deneme_sayisi", "iade_yonlendirmesi"]
+        "gereksinimler": [
+          {
+            "id": "REQ-01",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-01",
+            "tanim": "Sistem, göndericinin kargo etiketi oluşturmasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-02",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-03",
+            "tanim": "Sistem, alıcının teslimat kodunu girerek paketi teslim almasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-03",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-01",
+            "tanim": "Sistem, göndericinin kurye çağırmasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-04",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-04",
+            "tanim": "Sistem, paket teslim alındığında kargo durumunu güncellemelidir.",
+            "dayanaksiz_mi": false
+          }
+        ],
+        "eksik_bilgi_konulari": [
+          "agirlik_siniri",
+          "teslim_deneme_sayisi",
+          "iade_yonlendirmesi"
+        ]
       },
-      "reviewer_notes": ""
+      "reviewer_notes": "Gereksinim taslağı yapay zekâ (Claude) ile hazırlandı; proje sahibi gözden geçirecek."
     },
     {
       "id": "SCN-08",
       "domain": "toplanti_odasi",
       "input_text": "Çalışanlar takvim üzerinden toplantı odası ayırtır. Katılımcı sayısına uygun olmayan odalar filtrelenir; toplantıdan 15 dakika önce onaylanmazsa rezervasyon düşer.",
       "reference": {
-        "aktorler": ["ACT-01: Çalışan", "ACT-02: Sistem"],
-        "gereksinimler": [
-          {"id": "REQ-01", "tur": "fonksiyonel", "aktor": "ACT-01", "dayanaksiz_mi": false},
-          {"id": "REQ-02", "tur": "fonksiyonel", "aktor": "ACT-02", "dayanaksiz_mi": false}
+        "aktorler": [
+          "ACT-01: Çalışan",
+          "ACT-02: Sistem"
         ],
-        "eksik_bilgi_konulari": ["tekrarlayan_rezervasyon", "ekipman_kurali", "yetki_siniri"]
+        "gereksinimler": [
+          {
+            "id": "REQ-01",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-01",
+            "tanim": "Sistem, çalışanın takvim üzerinden toplantı odası ayırtmasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-02",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, katılımcı sayısına uygun olmayan odaları filtrelemelidir.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-03",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, toplantıdan 15 dakika önce onaylanmayan rezervasyonu düşürmelidir.",
+            "dayanaksiz_mi": false
+          }
+        ],
+        "eksik_bilgi_konulari": [
+          "tekrarlayan_rezervasyon",
+          "ekipman_kurali",
+          "yetki_siniri"
+        ]
       },
-      "reviewer_notes": ""
+      "reviewer_notes": "Gereksinim taslağı yapay zekâ (Claude) ile hazırlandı; proje sahibi gözden geçirecek."
     },
     {
       "id": "SCN-09",
       "domain": "fatura_odeme",
       "input_text": "Aboneler elektrik ve su faturalarını görüntüler ve kredi kartıyla öder. Ödeme başarılı olursa makbuz üretilir ve borç kaydı kapatılır.",
       "reference": {
-        "aktorler": ["ACT-01: Abone", "ACT-02: Sistem"],
-        "gereksinimler": [
-          {"id": "REQ-01", "tur": "fonksiyonel", "aktor": "ACT-01", "dayanaksiz_mi": false},
-          {"id": "REQ-02", "tur": "fonksiyonel", "aktor": "ACT-02", "dayanaksiz_mi": false}
+        "aktorler": [
+          "ACT-01: Abone",
+          "ACT-02: Sistem"
         ],
-        "eksik_bilgi_konulari": ["komisyon_orani", "otomatik_odeme", "iade_suresi"]
+        "gereksinimler": [
+          {
+            "id": "REQ-01",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-01",
+            "tanim": "Sistem, abonenin elektrik ve su faturalarını görüntülemesini sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-02",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, ödeme başarılı olduğunda makbuz üretmelidir.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-03",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-01",
+            "tanim": "Sistem, abonenin faturasını kredi kartıyla ödemesini sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-04",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, ödeme başarılı olduğunda borç kaydını kapatmalıdır.",
+            "dayanaksiz_mi": false
+          }
+        ],
+        "eksik_bilgi_konulari": [
+          "komisyon_orani",
+          "otomatik_odeme",
+          "iade_suresi"
+        ]
       },
-      "reviewer_notes": ""
+      "reviewer_notes": "Gereksinim taslağı yapay zekâ (Claude) ile hazırlandı; proje sahibi gözden geçirecek."
     },
     {
       "id": "SCN-10",
       "domain": "ariza_destek",
       "input_text": "Kullanıcılar fotoğraf ekleyerek arıza kaydı açar. Teknisyenler kayıtları öncelik sırasına göre alır ve çözüm notu girerek talebi kapatır.",
       "reference": {
-        "aktorler": ["ACT-01: Kullanıcı", "ACT-02: Teknisyen"],
-        "gereksinimler": [
-          {"id": "REQ-01", "tur": "fonksiyonel", "aktor": "ACT-01", "dayanaksiz_mi": false},
-          {"id": "REQ-02", "tur": "fonksiyonel", "aktor": "ACT-02", "dayanaksiz_mi": false}
+        "aktorler": [
+          "ACT-01: Kullanıcı",
+          "ACT-02: Teknisyen"
         ],
-        "eksik_bilgi_konulari": ["sla_suresi", "dosya_boyutu", "yeniden_acma_kurali"]
+        "gereksinimler": [
+          {
+            "id": "REQ-01",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-01",
+            "tanim": "Sistem, kullanıcının fotoğraf ekleyerek arıza kaydı açmasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-02",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, teknisyenin arıza kayıtlarını öncelik sırasına göre almasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-03",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, teknisyenin çözüm notu girmesini sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-04",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, teknisyenin arıza talebini kapatmasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          }
+        ],
+        "eksik_bilgi_konulari": [
+          "sla_suresi",
+          "dosya_boyutu",
+          "yeniden_acma_kurali"
+        ]
       },
-      "reviewer_notes": ""
+      "reviewer_notes": "Gereksinim taslağı yapay zekâ (Claude) ile hazırlandı; proje sahibi gözden geçirecek."
     },
     {
       "id": "SCN-11",
       "domain": "burs_basvuru",
       "input_text": "Öğrenciler transkript ve gelir belgesiyle burs başvurusu yapar. Komisyon puanlamayı tamamlar ve sonuçları panelde yayımlar.",
       "reference": {
-        "aktorler": ["ACT-01: Öğrenci", "ACT-02: Komisyon"],
-        "gereksinimler": [
-          {"id": "REQ-01", "tur": "fonksiyonel", "aktor": "ACT-01", "dayanaksiz_mi": false},
-          {"id": "REQ-02", "tur": "fonksiyonel", "aktor": "ACT-02", "dayanaksiz_mi": false}
+        "aktorler": [
+          "ACT-01: Öğrenci",
+          "ACT-02: Komisyon"
         ],
-        "eksik_bilgi_konulari": ["gpa_esigi", "itiraz_suresi", "belge_gecerliligi"]
+        "gereksinimler": [
+          {
+            "id": "REQ-01",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-01",
+            "tanim": "Sistem, öğrencinin transkript ve gelir belgesiyle burs başvurusu yapmasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-02",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, komisyonun başvuruların puanlamasını tamamlamasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-03",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, komisyonun sonuçları panelde yayımlamasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          }
+        ],
+        "eksik_bilgi_konulari": [
+          "gpa_esigi",
+          "itiraz_suresi",
+          "belge_gecerliligi"
+        ]
       },
-      "reviewer_notes": ""
+      "reviewer_notes": "Gereksinim taslağı yapay zekâ (Claude) ile hazırlandı; proje sahibi gözden geçirecek."
     },
     {
       "id": "SCN-12",
       "domain": "sinav_gozetmen",
       "input_text": "Bölüm sekreteri sınav salonlarını ve gözetmenleri atar. Çakışma varsa sistem uyarı verir; akademisyenler görev değişimi talep edebilir.",
       "reference": {
-        "aktorler": ["ACT-01: Bölüm Sekreteri", "ACT-02: Akademisyen", "ACT-03: Sistem"],
-        "gereksinimler": [
-          {"id": "REQ-01", "tur": "fonksiyonel", "aktor": "ACT-01", "dayanaksiz_mi": false},
-          {"id": "REQ-02", "tur": "fonksiyonel", "aktor": "ACT-03", "dayanaksiz_mi": false}
+        "aktorler": [
+          "ACT-01: Bölüm Sekreteri",
+          "ACT-02: Akademisyen",
+          "ACT-03: Sistem"
         ],
-        "eksik_bilgi_konulari": ["degisim_son_tarihi", "yedek_havuz", "kapasite_kurali"]
+        "gereksinimler": [
+          {
+            "id": "REQ-01",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-01",
+            "tanim": "Sistem, bölüm sekreterinin sınav salonu ataması yapmasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-02",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-03",
+            "tanim": "Sistem, atamalarda çakışma olduğunda uyarı vermelidir.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-03",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-01",
+            "tanim": "Sistem, bölüm sekreterinin gözetmen ataması yapmasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-04",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, akademisyenin görev değişimi talep etmesini sağlamalıdır.",
+            "dayanaksiz_mi": false
+          }
+        ],
+        "eksik_bilgi_konulari": [
+          "degisim_son_tarihi",
+          "yedek_havuz",
+          "kapasite_kurali"
+        ]
       },
-      "reviewer_notes": ""
+      "reviewer_notes": "Gereksinim taslağı yapay zekâ (Claude) ile hazırlandı; proje sahibi gözden geçirecek."
     },
     {
       "id": "SCN-13",
       "domain": "envanter_zimmet",
       "input_text": "BT personeli seri numarasıyla bilgisayar zimmetler. Çalışan dijital imza ile teslimi onaylar; iade edildiğinde stok güncellenir.",
       "reference": {
-        "aktorler": ["ACT-01: BT Personeli", "ACT-02: Çalışan"],
-        "gereksinimler": [
-          {"id": "REQ-01", "tur": "fonksiyonel", "aktor": "ACT-01", "dayanaksiz_mi": false},
-          {"id": "REQ-02", "tur": "fonksiyonel", "aktor": "ACT-02", "dayanaksiz_mi": false}
+        "aktorler": [
+          "ACT-01: BT Personeli",
+          "ACT-02: Çalışan"
         ],
-        "eksik_bilgi_konulari": ["hasar_kaydi", "yedek_cihaz_suresi", "onay_zaman_asimi"]
+        "gereksinimler": [
+          {
+            "id": "REQ-01",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-01",
+            "tanim": "Sistem, BT personelinin seri numarasıyla bilgisayar zimmetlemesini sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-02",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, çalışanın teslimi dijital imza ile onaylamasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-03",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-01",
+            "tanim": "Sistem, bilgisayar iade edildiğinde stoku güncellemelidir.",
+            "dayanaksiz_mi": false
+          }
+        ],
+        "eksik_bilgi_konulari": [
+          "hasar_kaydi",
+          "yedek_cihaz_suresi",
+          "onay_zaman_asimi"
+        ]
       },
-      "reviewer_notes": ""
+      "reviewer_notes": "Gereksinim taslağı yapay zekâ (Claude) ile hazırlandı; proje sahibi gözden geçirecek."
     },
     {
       "id": "SCN-14",
       "domain": "etkinlik_bilet",
       "input_text": "Katılımcılar seminere kayıt olur ve QR bilet alır. Giriş görevlisi kapıda QR kodu okutur; aynı bilet ikinci kez kullanılırsa reddedilir.",
       "reference": {
-        "aktorler": ["ACT-01: Katılımcı", "ACT-02: Giriş Görevlisi"],
-        "gereksinimler": [
-          {"id": "REQ-01", "tur": "fonksiyonel", "aktor": "ACT-01", "dayanaksiz_mi": false},
-          {"id": "REQ-02", "tur": "fonksiyonel", "aktor": "ACT-02", "dayanaksiz_mi": false}
+        "aktorler": [
+          "ACT-01: Katılımcı",
+          "ACT-02: Giriş Görevlisi"
         ],
-        "eksik_bilgi_konulari": ["ucretli_bilet_iadesi", "kapasite_limiti", "cevrimdisi_dogrulama"]
+        "gereksinimler": [
+          {
+            "id": "REQ-01",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-01",
+            "tanim": "Sistem, katılımcının seminere kayıt olmasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-02",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, giriş görevlisinin kapıda QR kodu okutmasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-03",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-01",
+            "tanim": "Sistem, seminere kayıt olan katılımcıya QR bilet vermelidir.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-04",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, ikinci kez kullanılan bileti reddetmelidir.",
+            "dayanaksiz_mi": false
+          }
+        ],
+        "eksik_bilgi_konulari": [
+          "ucretli_bilet_iadesi",
+          "kapasite_limiti",
+          "cevrimdisi_dogrulama"
+        ]
       },
-      "reviewer_notes": ""
+      "reviewer_notes": "Gereksinim taslağı yapay zekâ (Claude) ile hazırlandı; proje sahibi gözden geçirecek."
     },
     {
       "id": "SCN-15",
       "domain": "izin_yonetimi",
       "input_text": "Personel tarih aralığı seçerek yıllık izin talebi oluşturur. Yönetici onaylarsa İK sistemi bakiye düşer ve ekibe bilgilendirme gönderir.",
       "reference": {
-        "aktorler": ["ACT-01: Personel", "ACT-02: Yönetici", "ACT-03: İK Sistemi"],
-        "gereksinimler": [
-          {"id": "REQ-01", "tur": "fonksiyonel", "aktor": "ACT-01", "dayanaksiz_mi": false},
-          {"id": "REQ-02", "tur": "fonksiyonel", "aktor": "ACT-03", "dayanaksiz_mi": false}
+        "aktorler": [
+          "ACT-01: Personel",
+          "ACT-02: Yönetici",
+          "ACT-03: İK Sistemi"
         ],
-        "eksik_bilgi_konulari": ["asgari_ihbar_suresi", "vekalet_atama", "bakiye_uyarisi"]
+        "gereksinimler": [
+          {
+            "id": "REQ-01",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-01",
+            "tanim": "Sistem, personelin tarih aralığı seçerek yıllık izin talebi oluşturmasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-02",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-03",
+            "tanim": "İK sistemi, onaylanan izni bakiyeden düşmelidir.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-03",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, yöneticinin izin talebini onaylamasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-04",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-03",
+            "tanim": "İK sistemi, izin onaylandığında ekibe bilgilendirme göndermelidir.",
+            "dayanaksiz_mi": false
+          }
+        ],
+        "eksik_bilgi_konulari": [
+          "asgari_ihbar_suresi",
+          "vekalet_atama",
+          "bakiye_uyarisi"
+        ]
       },
-      "reviewer_notes": ""
+      "reviewer_notes": "Gereksinim taslağı yapay zekâ (Claude) ile hazırlandı; proje sahibi gözden geçirecek."
     },
     {
       "id": "SCN-16",
       "domain": "laboratuvar_rezervasyon",
       "input_text": "Araştırmacılar cihaz kullanım saati ayırır. Kalibrasyon süresi dolmuş cihazlar seçilemez ve bakım ekibine otomatik uyarı düşer.",
       "reference": {
-        "aktorler": ["ACT-01: Araştırmacı", "ACT-02: Bakım Ekibi", "ACT-03: Sistem"],
-        "gereksinimler": [
-          {"id": "REQ-01", "tur": "fonksiyonel", "aktor": "ACT-01", "dayanaksiz_mi": false},
-          {"id": "REQ-02", "tur": "fonksiyonel", "aktor": "ACT-03", "dayanaksiz_mi": false}
+        "aktorler": [
+          "ACT-01: Araştırmacı",
+          "ACT-02: Bakım Ekibi",
+          "ACT-03: Sistem"
         ],
-        "eksik_bilgi_konulari": ["maksimum_slot", "iptal_cezasi", "guvenlik_egitimi"]
+        "gereksinimler": [
+          {
+            "id": "REQ-01",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-01",
+            "tanim": "Sistem, araştırmacının cihaz kullanım saati ayırmasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-02",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-03",
+            "tanim": "Sistem, kalibrasyon süresi dolmuş cihazın seçilmesini engellemelidir.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-03",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-03",
+            "tanim": "Sistem, kalibrasyon süresi dolduğunda bakım ekibine otomatik uyarı göndermelidir.",
+            "dayanaksiz_mi": false
+          }
+        ],
+        "eksik_bilgi_konulari": [
+          "maksimum_slot",
+          "iptal_cezasi",
+          "guvenlik_egitimi"
+        ]
       },
-      "reviewer_notes": ""
+      "reviewer_notes": "Gereksinim taslağı yapay zekâ (Claude) ile hazırlandı; proje sahibi gözden geçirecek."
     },
     {
       "id": "SCN-17",
       "domain": "sigorta_hasar",
       "input_text": "Poliçe sahipleri kaza tutanağı ve görsellerle hasar ihbarı açar. Eksper dosyayı inceler; onaylanan tutar ödeme kuyruğuna aktarılır.",
       "reference": {
-        "aktorler": ["ACT-01: Poliçe Sahibi", "ACT-02: Eksper"],
-        "gereksinimler": [
-          {"id": "REQ-01", "tur": "fonksiyonel", "aktor": "ACT-01", "dayanaksiz_mi": false},
-          {"id": "REQ-02", "tur": "fonksiyonel", "aktor": "ACT-02", "dayanaksiz_mi": false}
+        "aktorler": [
+          "ACT-01: Poliçe Sahibi",
+          "ACT-02: Eksper"
         ],
-        "eksik_bilgi_konulari": ["ihbar_suresi", "muafiyet_orani", "ek_belge_talebi"]
+        "gereksinimler": [
+          {
+            "id": "REQ-01",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-01",
+            "tanim": "Sistem, poliçe sahibinin kaza tutanağı ve görsellerle hasar ihbarı açmasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-02",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, eksperin hasar dosyasını incelemesini sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-03",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, onaylanan tutarı ödeme kuyruğuna aktarmalıdır.",
+            "dayanaksiz_mi": false
+          }
+        ],
+        "eksik_bilgi_konulari": [
+          "ihbar_suresi",
+          "muafiyet_orani",
+          "ek_belge_talebi"
+        ]
       },
-      "reviewer_notes": ""
+      "reviewer_notes": "Gereksinim taslağı yapay zekâ (Claude) ile hazırlandı; proje sahibi gözden geçirecek."
     },
     {
       "id": "SCN-18",
       "domain": "otopark_gecis",
       "input_text": "Plaka tanıma kamerası araç girişini okur. Abonelik aktifse bariyer açılır; çıkışta süreye göre ücret hesaplanır.",
       "reference": {
-        "aktorler": ["ACT-01: Sürücü", "ACT-02: Sistem"],
-        "gereksinimler": [
-          {"id": "REQ-01", "tur": "fonksiyonel", "aktor": "ACT-02", "dayanaksiz_mi": false},
-          {"id": "REQ-02", "tur": "fonksiyonel", "aktor": "ACT-02", "dayanaksiz_mi": false}
+        "aktorler": [
+          "ACT-01: Sürücü",
+          "ACT-02: Sistem"
         ],
-        "eksik_bilgi_konulari": ["ucretsiz_bekleme_dk", "okunamayan_plaka", "odeme_yontemleri"]
+        "gereksinimler": [
+          {
+            "id": "REQ-01",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, araç girişinde plakayı kamera ile okumalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-02",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, abonelik aktifse bariyeri açmalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-03",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, çıkışta süreye göre ücret hesaplamalıdır.",
+            "dayanaksiz_mi": false
+          }
+        ],
+        "eksik_bilgi_konulari": [
+          "ucretsiz_bekleme_dk",
+          "okunamayan_plaka",
+          "odeme_yontemleri"
+        ]
       },
-      "reviewer_notes": ""
+      "reviewer_notes": "Gereksinim taslağı yapay zekâ (Claude) ile hazırlandı; proje sahibi gözden geçirecek."
     },
     {
       "id": "SCN-19",
       "domain": "anket_raporlama",
       "input_text": "Öğrenciler dönem sonu ders değerlendirme anketini anonim doldurur. En az 5 yanıt oluşmadan rapor görüntülenemez.",
       "reference": {
-        "aktorler": ["ACT-01: Öğrenci", "ACT-02: Sistem"],
-        "gereksinimler": [
-          {"id": "REQ-01", "tur": "fonksiyonel", "aktor": "ACT-01", "dayanaksiz_mi": false},
-          {"id": "REQ-02", "tur": "fonksiyonel_olmayan", "aktor": "ACT-02", "dayanaksiz_mi": false}
+        "aktorler": [
+          "ACT-01: Öğrenci",
+          "ACT-02: Sistem"
         ],
-        "eksik_bilgi_konulari": ["anonimlik_garantisi", "anket_suresi", "disa_aktarim_formati"]
+        "gereksinimler": [
+          {
+            "id": "REQ-01",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-01",
+            "tanim": "Sistem, öğrencinin dönem sonu ders değerlendirme anketini anonim doldurmasını sağlamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-02",
+            "tur": "fonksiyonel_olmayan",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, en az 5 yanıt oluşmadan raporun görüntülenmesini engellemelidir.",
+            "dayanaksiz_mi": false
+          }
+        ],
+        "eksik_bilgi_konulari": [
+          "anonimlik_garantisi",
+          "anket_suresi",
+          "disa_aktarim_formati"
+        ]
       },
-      "reviewer_notes": ""
+      "reviewer_notes": "Gereksinim taslağı yapay zekâ (Claude) ile hazırlandı; proje sahibi gözden geçirecek."
     },
     {
       "id": "SCN-20",
       "domain": "yedekleme_izleme",
       "input_text": "Veritabanı yedekleme görevi her gece çalışır. Hata alınırsa sistem yöneticisine e-posta ve SMS gönderilir; kayıtlar 30 gün saklanır.",
       "reference": {
-        "aktorler": ["ACT-01: Sistem Yöneticisi", "ACT-02: Sistem"],
-        "gereksinimler": [
-          {"id": "REQ-01", "tur": "fonksiyonel", "aktor": "ACT-02", "dayanaksiz_mi": false},
-          {"id": "REQ-02", "tur": "fonksiyonel_olmayan", "aktor": "ACT-02", "dayanaksiz_mi": false}
+        "aktorler": [
+          "ACT-01: Sistem Yöneticisi",
+          "ACT-02: Sistem"
         ],
-        "eksik_bilgi_konulari": ["sifreleme_algoritmasi", "rto_hedefi", "test_geri_yukleme"]
+        "gereksinimler": [
+          {
+            "id": "REQ-01",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, veritabanı yedekleme görevini her gece çalıştırmalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-02",
+            "tur": "fonksiyonel_olmayan",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, yedekleme kayıtlarını 30 gün saklamalıdır.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-03",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, yedekleme hatasında sistem yöneticisine e-posta göndermelidir.",
+            "dayanaksiz_mi": false
+          },
+          {
+            "id": "REQ-04",
+            "tur": "fonksiyonel",
+            "aktor": "ACT-02",
+            "tanim": "Sistem, yedekleme hatasında sistem yöneticisine SMS göndermelidir.",
+            "dayanaksiz_mi": false
+          }
+        ],
+        "eksik_bilgi_konulari": [
+          "sifreleme_algoritmasi",
+          "rto_hedefi",
+          "test_geri_yukleme"
+        ]
       },
-      "reviewer_notes": ""
+      "reviewer_notes": "Gereksinim taslağı yapay zekâ (Claude) ile hazırlandı; proje sahibi gözden geçirecek."
     }
   ]
 }

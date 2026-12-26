@@ -1,0 +1,198 @@
+﻿senaryo;model_id;model_tur;model_tanim;referanslar;eslesen_ref
+SCN-01;REQ-01;fonksiyonel;Öğrenci kitap arayabilir.;"REQ-01 [fonksiyonel] Sistem, öğrencinin kitap aramasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, kütüphane görevlisinin yeni kitap kaydı yapmasını sağlamalıdır.
+REQ-03 [fonksiyonel] Sistem, öğrencinin kitap ödünç almasını sağlamalıdır.
+REQ-04 [fonksiyonel] Sistem, kütüphane görevlisinin iade işlemlerini onaylamasını sağlamalıdır.";REQ-01
+SCN-01;REQ-02;fonksiyonel;Öğrenci ödünç alabilir.;"REQ-01 [fonksiyonel] Sistem, öğrencinin kitap aramasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, kütüphane görevlisinin yeni kitap kaydı yapmasını sağlamalıdır.
+REQ-03 [fonksiyonel] Sistem, öğrencinin kitap ödünç almasını sağlamalıdır.
+REQ-04 [fonksiyonel] Sistem, kütüphane görevlisinin iade işlemlerini onaylamasını sağlamalıdır.";REQ-03
+SCN-01;REQ-03;fonksiyonel;Kütüphane görevlisi yeni kitap kaydı yapabilir.;"REQ-01 [fonksiyonel] Sistem, öğrencinin kitap aramasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, kütüphane görevlisinin yeni kitap kaydı yapmasını sağlamalıdır.
+REQ-03 [fonksiyonel] Sistem, öğrencinin kitap ödünç almasını sağlamalıdır.
+REQ-04 [fonksiyonel] Sistem, kütüphane görevlisinin iade işlemlerini onaylamasını sağlamalıdır.";REQ-04
+SCN-01;REQ-04;fonksiyonel;Kütüphane görevlisi iade işlemlerini onaylayabilir.;"REQ-01 [fonksiyonel] Sistem, öğrencinin kitap aramasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, kütüphane görevlisinin yeni kitap kaydı yapmasını sağlamalıdır.
+REQ-03 [fonksiyonel] Sistem, öğrencinin kitap ödünç almasını sağlamalıdır.
+REQ-04 [fonksiyonel] Sistem, kütüphane görevlisinin iade işlemlerini onaylamasını sağlamalıdır.";REQ-02
+SCN-02;REQ-01;fonksiyonel;Hasta mobil uygulamadan poliklinik randevusu alabilir.;"REQ-01 [fonksiyonel] Sistem, hastanın mobil uygulamadan poliklinik randevusu almasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, doktorun günlük muayene listesini görüntülemesini sağlamalıdır.
+REQ-03 [fonksiyonel] Sistem, hastanın mobil uygulamadan poliklinik randevusunu iptal etmesini sağlamalıdır.
+REQ-04 [fonksiyonel] Sistem, doktorun reçete yazmasını sağlamalıdır.";REQ-01
+SCN-02;REQ-02;fonksiyonel;Hasta mobil uygulamadan poliklinik randevusunu iptal edebilir.;"REQ-01 [fonksiyonel] Sistem, hastanın mobil uygulamadan poliklinik randevusu almasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, doktorun günlük muayene listesini görüntülemesini sağlamalıdır.
+REQ-03 [fonksiyonel] Sistem, hastanın mobil uygulamadan poliklinik randevusunu iptal etmesini sağlamalıdır.
+REQ-04 [fonksiyonel] Sistem, doktorun reçete yazmasını sağlamalıdır.";REQ-03
+SCN-02;REQ-03;fonksiyonel;Doktor günlük muayene listesini görüntüleyebilir.;"REQ-01 [fonksiyonel] Sistem, hastanın mobil uygulamadan poliklinik randevusu almasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, doktorun günlük muayene listesini görüntülemesini sağlamalıdır.
+REQ-03 [fonksiyonel] Sistem, hastanın mobil uygulamadan poliklinik randevusunu iptal etmesini sağlamalıdır.
+REQ-04 [fonksiyonel] Sistem, doktorun reçete yazmasını sağlamalıdır.";REQ-02
+SCN-02;REQ-04;fonksiyonel;Doktor reçete yazabilir.;"REQ-01 [fonksiyonel] Sistem, hastanın mobil uygulamadan poliklinik randevusu almasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, doktorun günlük muayene listesini görüntülemesini sağlamalıdır.
+REQ-03 [fonksiyonel] Sistem, hastanın mobil uygulamadan poliklinik randevusunu iptal etmesini sağlamalıdır.
+REQ-04 [fonksiyonel] Sistem, doktorun reçete yazmasını sağlamalıdır.";REQ-04
+SCN-03;REQ-01;fonksiyonel;Müşteri teslim edilen siparişler için iade talebi açar.;"REQ-01 [fonksiyonel] Sistem, müşterinin teslim edilen sipariş için iade talebi açmasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, depo personelinin iade edilen ürünü kontrol etmesini sağlamalıdır.
+REQ-03 [fonksiyonel] Sistem, muhasebenin onaylanan iadenin ödemesini başlatmasını sağlamalıdır.
+REQ-04 [fonksiyonel] Sistem, depo personelinin iadeyi onaylamasını sağlamalıdır.";REQ-01
+SCN-03;REQ-02;fonksiyonel;Depo personeli ürünü kontrol eder, onaylarsa muhasebe iade ödemesini başlatır.;"REQ-01 [fonksiyonel] Sistem, müşterinin teslim edilen sipariş için iade talebi açmasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, depo personelinin iade edilen ürünü kontrol etmesini sağlamalıdır.
+REQ-03 [fonksiyonel] Sistem, muhasebenin onaylanan iadenin ödemesini başlatmasını sağlamalıdır.
+REQ-04 [fonksiyonel] Sistem, depo personelinin iadeyi onaylamasını sağlamalıdır.";REQ-02
+SCN-04;REQ-01;fonksiyonel;Öğrencilerin kart bakiyelerini online yükleyebilmesi.;"REQ-01 [fonksiyonel] Sistem, öğrencinin kart bakiyesini çevrim içi yüklemesini sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, günlük menüyü yayınlamalıdır.
+REQ-03 [fonksiyonel] Sistem, öğrencinin kartıyla turnikeden geçiş yapmasını sağlamalıdır.
+REQ-04 [fonksiyonel] Sistem, bakiye yetersizse turnikeden geçişi engellemelidir.";REQ-01
+SCN-04;REQ-02;fonksiyonel;Sistem günlük menüyü yayınlar.;"REQ-01 [fonksiyonel] Sistem, öğrencinin kart bakiyesini çevrim içi yüklemesini sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, günlük menüyü yayınlamalıdır.
+REQ-03 [fonksiyonel] Sistem, öğrencinin kartıyla turnikeden geçiş yapmasını sağlamalıdır.
+REQ-04 [fonksiyonel] Sistem, bakiye yetersizse turnikeden geçişi engellemelidir.";REQ-02
+SCN-04;REQ-03;fonksiyonel_olmayan;Sistem bakiye yetersiz olduğunda geçişi engeller.;"REQ-01 [fonksiyonel] Sistem, öğrencinin kart bakiyesini çevrim içi yüklemesini sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, günlük menüyü yayınlamalıdır.
+REQ-03 [fonksiyonel] Sistem, öğrencinin kartıyla turnikeden geçiş yapmasını sağlamalıdır.
+REQ-04 [fonksiyonel] Sistem, bakiye yetersizse turnikeden geçişi engellemelidir.";-
+SCN-05;REQ-01;fonksiyonel;Öğrenciler staj başvuru formunu yükler.;"REQ-01 [fonksiyonel] Sistem, öğrencinin staj başvuru formunu yüklemesini sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, koordinatörün başvuru belgelerini incelemesini sağlamalıdır.
+REQ-03 [fonksiyonel] Sistem, koordinatörün staj başvurusunu onaylamasını sağlamalıdır.
+REQ-04 [fonksiyonel] Sistem, başvuru onaylandığında firma değerlendirme formunu aktif etmelidir.";REQ-01
+SCN-05;REQ-02;fonksiyonel_olmayan;Koordinatör belgeleri inceler ve onaylarsa.;"REQ-01 [fonksiyonel] Sistem, öğrencinin staj başvuru formunu yüklemesini sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, koordinatörün başvuru belgelerini incelemesini sağlamalıdır.
+REQ-03 [fonksiyonel] Sistem, koordinatörün staj başvurusunu onaylamasını sağlamalıdır.
+REQ-04 [fonksiyonel] Sistem, başvuru onaylandığında firma değerlendirme formunu aktif etmelidir.";-
+SCN-05;REQ-03;fonksiyonel_olmayan;Firma değerlendirme formu aktif olur.;"REQ-01 [fonksiyonel] Sistem, öğrencinin staj başvuru formunu yüklemesini sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, koordinatörün başvuru belgelerini incelemesini sağlamalıdır.
+REQ-03 [fonksiyonel] Sistem, koordinatörün staj başvurusunu onaylamasını sağlamalıdır.
+REQ-04 [fonksiyonel] Sistem, başvuru onaylandığında firma değerlendirme formunu aktif etmelidir.";-
+SCN-06;REQ-01;fonksiyonel;Öğrenciler, danışman onayına tabi ders seçimi yapabilirler.;"REQ-01 [fonksiyonel] Sistem, öğrencinin danışman onayına tabi ders seçimi yapmasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, kontenjan dolduğunda öğrenciyi yedek listeye almalıdır.
+REQ-03 [fonksiyonel] Sistem, danışmanın öğrencinin ders seçimini onaylamasını sağlamalıdır.
+REQ-04 [fonksiyonel] Sistem, kontenjan açıldığında bildirim göndermelidir.";REQ-01
+SCN-06;REQ-02;fonksiyonel;Sistem, ders kontenjanı dolunca yedek listeye alır.;"REQ-01 [fonksiyonel] Sistem, öğrencinin danışman onayına tabi ders seçimi yapmasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, kontenjan dolduğunda öğrenciyi yedek listeye almalıdır.
+REQ-03 [fonksiyonel] Sistem, danışmanın öğrencinin ders seçimini onaylamasını sağlamalıdır.
+REQ-04 [fonksiyonel] Sistem, kontenjan açıldığında bildirim göndermelidir.";REQ-02
+SCN-06;REQ-03;fonksiyonel;Sistem, ders kontenjanı açılınca yedek listeden öğrenciye bildirim gönderir.;"REQ-01 [fonksiyonel] Sistem, öğrencinin danışman onayına tabi ders seçimi yapmasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, kontenjan dolduğunda öğrenciyi yedek listeye almalıdır.
+REQ-03 [fonksiyonel] Sistem, danışmanın öğrencinin ders seçimini onaylamasını sağlamalıdır.
+REQ-04 [fonksiyonel] Sistem, kontenjan açıldığında bildirim göndermelidir.";REQ-03
+SCN-07;REQ-01;fonksiyonel;Göndericiler kargo etiketi oluşturur ve kurye çağırır.;"REQ-01 [fonksiyonel] Sistem, göndericinin kargo etiketi oluşturmasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, alıcının teslimat kodunu girerek paketi teslim almasını sağlamalıdır.
+REQ-03 [fonksiyonel] Sistem, göndericinin kurye çağırmasını sağlamalıdır.
+REQ-04 [fonksiyonel] Sistem, paket teslim alındığında kargo durumunu güncellemelidir.";REQ-01
+SCN-07;REQ-02;fonksiyonel_olmayan;Kurye, çağrıldığında kargo alır ve teslimat yapar.;"REQ-01 [fonksiyonel] Sistem, göndericinin kargo etiketi oluşturmasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, alıcının teslimat kodunu girerek paketi teslim almasını sağlamalıdır.
+REQ-03 [fonksiyonel] Sistem, göndericinin kurye çağırmasını sağlamalıdır.
+REQ-04 [fonksiyonel] Sistem, paket teslim alındığında kargo durumunu güncellemelidir.";-
+SCN-07;REQ-03;fonksiyonel;"Alıcılar teslimat kodunu girerek paketi teslim alır; sistem durumu günceller.";"REQ-01 [fonksiyonel] Sistem, göndericinin kargo etiketi oluşturmasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, alıcının teslimat kodunu girerek paketi teslim almasını sağlamalıdır.
+REQ-03 [fonksiyonel] Sistem, göndericinin kurye çağırmasını sağlamalıdır.
+REQ-04 [fonksiyonel] Sistem, paket teslim alındığında kargo durumunu güncellemelidir.";REQ-02
+SCN-08;REQ-01;fonksiyonel;Çalışanlar takvim üzerinden toplantı odası ayırtır.;"REQ-01 [fonksiyonel] Sistem, çalışanın takvim üzerinden toplantı odası ayırtmasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, katılımcı sayısına uygun olmayan odaları filtrelemelidir.
+REQ-03 [fonksiyonel] Sistem, toplantıdan 15 dakika önce onaylanmayan rezervasyonu düşürmelidir.";REQ-01
+SCN-08;REQ-02;fonksiyonel_olmayan;Katılımcı sayısına uygun olmayan odalar filtrelenir.;"REQ-01 [fonksiyonel] Sistem, çalışanın takvim üzerinden toplantı odası ayırtmasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, katılımcı sayısına uygun olmayan odaları filtrelemelidir.
+REQ-03 [fonksiyonel] Sistem, toplantıdan 15 dakika önce onaylanmayan rezervasyonu düşürmelidir.";-
+SCN-08;REQ-03;fonksiyonel_olmayan;Toplantıdan 15 dakika önce onaylanmazsa rezervasyon düşer.;"REQ-01 [fonksiyonel] Sistem, çalışanın takvim üzerinden toplantı odası ayırtmasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, katılımcı sayısına uygun olmayan odaları filtrelemelidir.
+REQ-03 [fonksiyonel] Sistem, toplantıdan 15 dakika önce onaylanmayan rezervasyonu düşürmelidir.";-
+SCN-09;REQ-01;fonksiyonel;Abonelere ait elektrik ve su faturalarını görüntülemek ve kredi kartıyla ödeme yapmak.;"REQ-01 [fonksiyonel] Sistem, abonenin elektrik ve su faturalarını görüntülemesini sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, ödeme başarılı olduğunda makbuz üretmelidir.
+REQ-03 [fonksiyonel] Sistem, abonenin faturasını kredi kartıyla ödemesini sağlamalıdır.
+REQ-04 [fonksiyonel] Sistem, ödeme başarılı olduğunda borç kaydını kapatmalıdır.";REQ-01
+SCN-09;REQ-02;fonksiyonel;Ödeme başarılı olduğunda makbuz üretilmesi ve borç kaydı kapatılması.;"REQ-01 [fonksiyonel] Sistem, abonenin elektrik ve su faturalarını görüntülemesini sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, ödeme başarılı olduğunda makbuz üretmelidir.
+REQ-03 [fonksiyonel] Sistem, abonenin faturasını kredi kartıyla ödemesini sağlamalıdır.
+REQ-04 [fonksiyonel] Sistem, ödeme başarılı olduğunda borç kaydını kapatmalıdır.";REQ-02
+SCN-10;REQ-01;fonksiyonel;Kullanıcılar bir arızayı kaydetmek için fotoğraf ekleyebilir.;"REQ-01 [fonksiyonel] Sistem, kullanıcının fotoğraf ekleyerek arıza kaydı açmasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, teknisyenin arıza kayıtlarını öncelik sırasına göre almasını sağlamalıdır.
+REQ-03 [fonksiyonel] Sistem, teknisyenin çözüm notu girmesini sağlamalıdır.
+REQ-04 [fonksiyonel] Sistem, teknisyenin arıza talebini kapatmasını sağlamalıdır.";REQ-01
+SCN-10;REQ-02;fonksiyonel;Teknisyenler kayıtları öncelik sırasına göre alabilir ve talebi kapatabilir.;"REQ-01 [fonksiyonel] Sistem, kullanıcının fotoğraf ekleyerek arıza kaydı açmasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, teknisyenin arıza kayıtlarını öncelik sırasına göre almasını sağlamalıdır.
+REQ-03 [fonksiyonel] Sistem, teknisyenin çözüm notu girmesini sağlamalıdır.
+REQ-04 [fonksiyonel] Sistem, teknisyenin arıza talebini kapatmasını sağlamalıdır.";REQ-02
+SCN-11;REQ-01;fonksiyonel;Öğrenci transkript ve gelir belgesi ile burs başvurusu yapar.;"REQ-01 [fonksiyonel] Sistem, öğrencinin transkript ve gelir belgesiyle burs başvurusu yapmasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, komisyonun başvuruların puanlamasını tamamlamasını sağlamalıdır.
+REQ-03 [fonksiyonel] Sistem, komisyonun sonuçları panelde yayımlamasını sağlamalıdır.";REQ-01
+SCN-11;REQ-02;fonksiyonel;Komisyon puanlamayı tamamlar ve sonuçları panelde yayımlar.;"REQ-01 [fonksiyonel] Sistem, öğrencinin transkript ve gelir belgesiyle burs başvurusu yapmasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, komisyonun başvuruların puanlamasını tamamlamasını sağlamalıdır.
+REQ-03 [fonksiyonel] Sistem, komisyonun sonuçları panelde yayımlamasını sağlamalıdır.";REQ-02
+SCN-12;REQ-01;fonksiyonel;Bölüm sekreteri sınav salonlarını ve gözetmenleri atar.;"REQ-01 [fonksiyonel] Sistem, bölüm sekreterinin sınav salonu ataması yapmasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, atamalarda çakışma olduğunda uyarı vermelidir.
+REQ-03 [fonksiyonel] Sistem, bölüm sekreterinin gözetmen ataması yapmasını sağlamalıdır.
+REQ-04 [fonksiyonel] Sistem, akademisyenin görev değişimi talep etmesini sağlamalıdır.";REQ-01
+SCN-12;REQ-02;fonksiyonel_olmayan;Sistem çakışma varsa uyarı verir.;"REQ-01 [fonksiyonel] Sistem, bölüm sekreterinin sınav salonu ataması yapmasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, atamalarda çakışma olduğunda uyarı vermelidir.
+REQ-03 [fonksiyonel] Sistem, bölüm sekreterinin gözetmen ataması yapmasını sağlamalıdır.
+REQ-04 [fonksiyonel] Sistem, akademisyenin görev değişimi talep etmesini sağlamalıdır.";-
+SCN-12;REQ-03;fonksiyonel_olmayan;Akademisyenler görev değişimi talep edebilir.;"REQ-01 [fonksiyonel] Sistem, bölüm sekreterinin sınav salonu ataması yapmasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, atamalarda çakışma olduğunda uyarı vermelidir.
+REQ-03 [fonksiyonel] Sistem, bölüm sekreterinin gözetmen ataması yapmasını sağlamalıdır.
+REQ-04 [fonksiyonel] Sistem, akademisyenin görev değişimi talep etmesini sağlamalıdır.";-
+SCN-13;REQ-01;fonksiyonel;BT personeli bilgisayar zimmetlerini seri numarasıyla belirler.;"REQ-01 [fonksiyonel] Sistem, BT personelinin seri numarasıyla bilgisayar zimmetlemesini sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, çalışanın teslimi dijital imza ile onaylamasını sağlamalıdır.
+REQ-03 [fonksiyonel] Sistem, bilgisayar iade edildiğinde stoku güncellemelidir.";REQ-01
+SCN-13;REQ-02;fonksiyonel;Çalışan teslimi onayları dijital imza ile yapar.;"REQ-01 [fonksiyonel] Sistem, BT personelinin seri numarasıyla bilgisayar zimmetlemesini sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, çalışanın teslimi dijital imza ile onaylamasını sağlamalıdır.
+REQ-03 [fonksiyonel] Sistem, bilgisayar iade edildiğinde stoku güncellemelidir.";REQ-02
+SCN-13;REQ-03;fonksiyonel_olmayan;İade edildiğinde stok güncellenir.;"REQ-01 [fonksiyonel] Sistem, BT personelinin seri numarasıyla bilgisayar zimmetlemesini sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, çalışanın teslimi dijital imza ile onaylamasını sağlamalıdır.
+REQ-03 [fonksiyonel] Sistem, bilgisayar iade edildiğinde stoku güncellemelidir.";-
+SCN-14;REQ-01;fonksiyonel;Katılımcılar seminere kayıt olur ve QR bilet alır.;"REQ-01 [fonksiyonel] Sistem, katılımcının seminere kayıt olmasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, giriş görevlisinin kapıda QR kodu okutmasını sağlamalıdır.
+REQ-03 [fonksiyonel] Sistem, seminere kayıt olan katılımcıya QR bilet vermelidir.
+REQ-04 [fonksiyonel] Sistem, ikinci kez kullanılan bileti reddetmelidir.";REQ-01
+SCN-14;REQ-02;fonksiyonel_olmayan;Giriş görevlisi kapıda QR kodu okutur.;"REQ-01 [fonksiyonel] Sistem, katılımcının seminere kayıt olmasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, giriş görevlisinin kapıda QR kodu okutmasını sağlamalıdır.
+REQ-03 [fonksiyonel] Sistem, seminere kayıt olan katılımcıya QR bilet vermelidir.
+REQ-04 [fonksiyonel] Sistem, ikinci kez kullanılan bileti reddetmelidir.";-
+SCN-14;REQ-03;fonksiyonel_olmayan;Giriş görevlisi aynı bilet ikinci kez kullanılırsa reddedilir.;"REQ-01 [fonksiyonel] Sistem, katılımcının seminere kayıt olmasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, giriş görevlisinin kapıda QR kodu okutmasını sağlamalıdır.
+REQ-03 [fonksiyonel] Sistem, seminere kayıt olan katılımcıya QR bilet vermelidir.
+REQ-04 [fonksiyonel] Sistem, ikinci kez kullanılan bileti reddetmelidir.";-
+SCN-15;REQ-01;fonksiyonel;Personel tarih aralığı seçerek yıllık izin talebi oluşturur.;"REQ-01 [fonksiyonel] Sistem, personelin tarih aralığı seçerek yıllık izin talebi oluşturmasını sağlamalıdır.
+REQ-02 [fonksiyonel] İK sistemi, onaylanan izni bakiyeden düşmelidir.
+REQ-03 [fonksiyonel] Sistem, yöneticinin izin talebini onaylamasını sağlamalıdır.
+REQ-04 [fonksiyonel] İK sistemi, izin onaylandığında ekibe bilgilendirme göndermelidir.";REQ-01
+SCN-15;REQ-02;fonksiyonel_olmayan;Yönetici onaylarsa İK sistemi bakiye düşer ve ekibe bilgilendirme gönderir.;"REQ-01 [fonksiyonel] Sistem, personelin tarih aralığı seçerek yıllık izin talebi oluşturmasını sağlamalıdır.
+REQ-02 [fonksiyonel] İK sistemi, onaylanan izni bakiyeden düşmelidir.
+REQ-03 [fonksiyonel] Sistem, yöneticinin izin talebini onaylamasını sağlamalıdır.
+REQ-04 [fonksiyonel] İK sistemi, izin onaylandığında ekibe bilgilendirme göndermelidir.";-
+SCN-16;REQ-01;fonksiyonel;Araştırmacılar, cihaz kullanım saati ayırabilirler.;"REQ-01 [fonksiyonel] Sistem, araştırmacının cihaz kullanım saati ayırmasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, kalibrasyon süresi dolmuş cihazın seçilmesini engellemelidir.
+REQ-03 [fonksiyonel] Sistem, kalibrasyon süresi dolduğunda bakım ekibine otomatik uyarı göndermelidir.";REQ-01
+SCN-16;REQ-02;fonksiyonel_olmayan;Kalibrasyon süresi dolmuş cihazlar seçilemez ve bakım ekibine otomatik uyarı düşer.;"REQ-01 [fonksiyonel] Sistem, araştırmacının cihaz kullanım saati ayırmasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, kalibrasyon süresi dolmuş cihazın seçilmesini engellemelidir.
+REQ-03 [fonksiyonel] Sistem, kalibrasyon süresi dolduğunda bakım ekibine otomatik uyarı göndermelidir.";-
+SCN-17;REQ-01;fonksiyonel;Poliçe sahipleri kaza tutanağı ve görsellerle hasar ihbarı açar.;"REQ-01 [fonksiyonel] Sistem, poliçe sahibinin kaza tutanağı ve görsellerle hasar ihbarı açmasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, eksperin hasar dosyasını incelemesini sağlamalıdır.
+REQ-03 [fonksiyonel] Sistem, onaylanan tutarı ödeme kuyruğuna aktarmalıdır.";REQ-01
+SCN-17;REQ-02;fonksiyonel;"Eksper dosyayı inceler; onaylanan tutar ödeme kuyruğuna aktarılır.";"REQ-01 [fonksiyonel] Sistem, poliçe sahibinin kaza tutanağı ve görsellerle hasar ihbarı açmasını sağlamalıdır.
+REQ-02 [fonksiyonel] Sistem, eksperin hasar dosyasını incelemesini sağlamalıdır.
+REQ-03 [fonksiyonel] Sistem, onaylanan tutarı ödeme kuyruğuna aktarmalıdır.";REQ-02
+SCN-18;REQ-01;fonksiyonel;Plaka tanıma kamerası, gelen araç plakasını okuyarak giriş bilgisini kaydeder.;"REQ-01 [fonksiyonel] Sistem, araç girişinde plakayı kamera ile okumalıdır.
+REQ-02 [fonksiyonel] Sistem, abonelik aktifse bariyeri açmalıdır.
+REQ-03 [fonksiyonel] Sistem, çıkışta süreye göre ücret hesaplamalıdır.";REQ-01
+SCN-18;REQ-02;fonksiyonel;Bariyer, abonelik durumuna göre açılır veya kapanır.;"REQ-01 [fonksiyonel] Sistem, araç girişinde plakayı kamera ile okumalıdır.
+REQ-02 [fonksiyonel] Sistem, abonelik aktifse bariyeri açmalıdır.
+REQ-03 [fonksiyonel] Sistem, çıkışta süreye göre ücret hesaplamalıdır.";REQ-02
+SCN-18;REQ-03;fonksiyonel;Ücret hesaplayıcı, çıkışta araç için süreye göre ücreti hesaplar.;"REQ-01 [fonksiyonel] Sistem, araç girişinde plakayı kamera ile okumalıdır.
+REQ-02 [fonksiyonel] Sistem, abonelik aktifse bariyeri açmalıdır.
+REQ-03 [fonksiyonel] Sistem, çıkışta süreye göre ücret hesaplamalıdır.";REQ-03
+SCN-19;REQ-01;fonksiyonel;Öğrenciler dönem sonu ders değerlendirme anketini anonim doldurmalı.;"REQ-01 [fonksiyonel] Sistem, öğrencinin dönem sonu ders değerlendirme anketini anonim doldurmasını sağlamalıdır.
+REQ-02 [fonksiyonel_olmayan] Sistem, en az 5 yanıt oluşmadan raporun görüntülenmesini engellemelidir.";REQ-01
+SCN-19;REQ-02;fonksiyonel_olmayan;Rapor, en az 5 yanıt olmazsa görüntülenemeyebilir.;"REQ-01 [fonksiyonel] Sistem, öğrencinin dönem sonu ders değerlendirme anketini anonim doldurmasını sağlamalıdır.
+REQ-02 [fonksiyonel_olmayan] Sistem, en az 5 yanıt oluşmadan raporun görüntülenmesini engellemelidir.";REQ-02
+SCN-20;REQ-01;fonksiyonel;Veritabanı yedekleme görevi her gece çalışır.;"REQ-01 [fonksiyonel] Sistem, veritabanı yedekleme görevini her gece çalıştırmalıdır.
+REQ-02 [fonksiyonel_olmayan] Sistem, yedekleme kayıtlarını 30 gün saklamalıdır.
+REQ-03 [fonksiyonel] Sistem, yedekleme hatasında sistem yöneticisine e-posta göndermelidir.
+REQ-04 [fonksiyonel] Sistem, yedekleme hatasında sistem yöneticisine SMS göndermelidir.";REQ-01
+SCN-20;REQ-02;fonksiyonel_olmayan;Sistem yöneticisi hata alınırsa bilgilendirilir.;"REQ-01 [fonksiyonel] Sistem, veritabanı yedekleme görevini her gece çalıştırmalıdır.
+REQ-02 [fonksiyonel_olmayan] Sistem, yedekleme kayıtlarını 30 gün saklamalıdır.
+REQ-03 [fonksiyonel] Sistem, yedekleme hatasında sistem yöneticisine e-posta göndermelidir.
+REQ-04 [fonksiyonel] Sistem, yedekleme hatasında sistem yöneticisine SMS göndermelidir.";REQ-02
+SCN-20;REQ-03;fonksiyonel;Kayıtlar 30 gün saklanır.;"REQ-01 [fonksiyonel] Sistem, veritabanı yedekleme görevini her gece çalıştırmalıdır.
+REQ-02 [fonksiyonel_olmayan] Sistem, yedekleme kayıtlarını 30 gün saklamalıdır.
+REQ-03 [fonksiyonel] Sistem, yedekleme hatasında sistem yöneticisine e-posta göndermelidir.
+REQ-04 [fonksiyonel] Sistem, yedekleme hatasında sistem yöneticisine SMS göndermelidir.";-
